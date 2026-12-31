@@ -7,7 +7,7 @@
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    prism-cracked.url = "github:Diegiwg/PrismLauncher-Cracked";
+    freesmlauncher.url = "github:FreesmTeam/FreesmLauncher";
 
     anime-games-launcher.url = "github:an-anime-team/anime-games-launcher";
 
@@ -31,7 +31,6 @@
     nixpkgs,
     nix-gaming,
     nix-cachyos-kernel,
-    prism-cracked,
     anime-games-launcher,
     helium-browser,
     nix-antigravity,
@@ -57,28 +56,6 @@
         ({...}: {
           nixpkgs.overlays = [
             nix-cachyos-kernel.overlays.pinned
-
-            (final: prev: {
-              windowmaker = prev.windowmaker.overrideAttrs (old: {
-                patches =
-                  (old.patches or [])
-                  ++ [
-                    ./windowmaker-randr.patch
-                  ];
-              });
-
-              dockapps =
-                prev.dockapps
-                // {
-                  wmcube = prev.dockapps.wmcube.overrideAttrs (old: {
-                    postPatch = ''
-                      substituteInPlace wmcube.c \
-                        --replace-fail "/usr/share/wmcube/" \
-                        "${placeholder "out"}/share/wmcube/"
-                    '';
-                  });
-                };
-            })
           ];
         })
 

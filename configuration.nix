@@ -5,7 +5,6 @@
   config,
   pkgs,
   nix-gaming,
-  prism-cracked,
   anime-games-launcher,
   inputs,
   ...
@@ -86,9 +85,6 @@
 
   # Enable the XFCE desktop environment
   services.xserver.desktopManager.xfce.enable = true;
-
-  # Enable the WindowMaker window manager
-  services.xserver.windowManager.windowmaker.enable = false;
 
   # Enable the COSMIC desktop environment alongside it's login manager
   services.displayManager.cosmic-greeter.enable = false;
@@ -174,6 +170,7 @@
 
   # nix-ld
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [icu];
 
   # Uses tunedppd instead of normal ass ppd
   services.power-profiles-daemon.enable = false;
@@ -233,6 +230,7 @@
     vscode
     protonplus
     goofcord
+    inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
     wezterm
     xfce4-whiskermenu-plugin
     flameshot
@@ -270,6 +268,16 @@
     openjdk25
     netbeans
     ryzenadj
+    scrutiny
+    irori
+    nh
+    codex
+    gamescope
+    kdePackages.partitionmanager
+    thunar-archive-plugin
+    thunar-volman
+    thunar-media-tags-plugin
+    thunar-shares-plugin
   ];
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
